@@ -4,7 +4,7 @@ import time
 import threading
 
 # 🔧 CHANGE THIS PORT
-SERIAL_PORT = 'COM7'   # Windows → COM3, Linux → /dev/ttyUSB0
+SERIAL_PORT = '/dev/ttyACM0'   # Windows → COM3, Linux → /dev/ttyUSB0
 
 ser = serial.Serial(SERIAL_PORT, 9600, timeout=1)
 time.sleep(2)

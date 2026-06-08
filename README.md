@@ -128,39 +128,115 @@ Error = Setpoint - Measured Distance
 
 ## 🧠 PID Control
 
-The controller uses three components:
+The ball balancing system uses a **PID (Proportional–Integral–Derivative) Controller** to maintain the ball at a user-defined target position on the beam.
+
+The ultrasonic sensor continuously measures the ball's distance from the sensor. This measured position is compared with the target position selected through the web interface. The difference between these two values is called the **error**.
+
+```text
+Error = Current Position - Target Position
+```
+
+The PID controller continuously calculates corrective actions based on this error and adjusts the servo motor angle to tilt the beam accordingly.
+
+---
 
 ### Proportional (P)
 
-Responds to the current error.
+The proportional term responds to the current error.
 
 ```text
 P = Kp × Error
 ```
 
+- Large error produces a large correction.
+- Small error produces a small correction.
+- Provides the primary force required to move the ball toward the target.
+
+**Role in this project:**
+
+When the ball is far from the desired position, the proportional term quickly tilts the beam to drive the ball toward the target location.
+
+---
+
 ### Integral (I)
 
-Accumulates past errors.
+The integral term accumulates past errors over time.
 
 ```text
 I = Ki × Σ(Error)
 ```
 
+- Eliminates residual error.
+- Corrects small offsets that remain after the proportional response.
+- Improves long-term accuracy.
+
+**Role in this project:**
+
+If the ball settles slightly away from the desired position, the integral term gradually adjusts the beam until the ball reaches the exact target location.
+
+---
+
 ### Derivative (D)
 
-Predicts future error trends.
+The derivative term predicts future error by measuring how rapidly the error is changing.
 
 ```text
 D = Kd × Rate of Change of Error
 ```
 
+- Acts as a damping force.
+- Reduces overshoot.
+- Improves stability.
+- Smooths the overall system response.
+
+**Role in this project:**
+
+As the ball approaches the target position, the derivative term slows down the correction to prevent the ball from overshooting and oscillating around the setpoint.
+
+---
+
 ### PID Output
+
+The final control signal is the sum of all three terms:
 
 ```text
 Output = P + I + D
 ```
 
-The PID output is converted into a servo angle that adjusts the beam position.
+This output is converted into a servo angle that determines the tilt of the beam.
+
+```text
+PID Output
+      ↓
+Servo Angle
+      ↓
+Beam Tilt
+      ↓
+Ball Movement
+```
+
+---
+
+### Why PID Control is Required
+
+Without PID control:
+
+- The ball would overshoot the target position.
+- Continuous oscillations would occur.
+- The system would be unstable.
+- Accurate positioning would be difficult.
+
+With PID control:
+
+- The ball reaches the target smoothly.
+- Overshoot is minimized.
+- Oscillations are reduced.
+- Stable positioning is achieved.
+- The system automatically compensates for disturbances.
+
+
+This closed-loop feedback mechanism enables accurate and stable ball balancing using an Arduino Uno, an ultrasonic sensor, and a servo motor.
+
 
 <p align="center">
   <img src="images/target.jpeg" width="600" height="400">
