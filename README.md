@@ -17,10 +17,11 @@ This project demonstrates closed-loop control using a PID algorithm.
 
 An ultrasonic sensor measures the distance of the ball from a reference point. The Arduino processes this distance, compares it with the desired setpoint, and adjusts a servo-driven lever to move the ball toward the target position.
 
-<p align="center">
-  <img src="images/hardware.jpeg" width="600" height="400">
-</p>
 
+<p align="center">
+  <img src="images/target.jpeg" width="45%">
+  <img src="images/hardware.jpeg" width="45%">
+</p>
 
 ---
 
@@ -236,12 +237,6 @@ With PID control:
 
 
 This closed-loop feedback mechanism enables accurate and stable ball balancing using an Arduino Uno, an ultrasonic sensor, and a servo motor.
-
-
-<p align="center">
-  <img src="images/target.jpeg" width="600" height="400">
-</p>
-
 
 ---
 
